@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 
 export type Item = {
   title: string
@@ -6,13 +7,13 @@ export type Item = {
   role?: string
   period?: string
   description?: string
-  tech?: string[]
 }
 
 type ListProps = {
   title: string
   items: Item[]
   about?: string
+  more?: { label: string; href: string }
 }
 
 function ItemContent({ item }: { item: Item }) {
@@ -20,6 +21,12 @@ function ItemContent({ item }: { item: Item }) {
     <>
       <h3 className="text-xl font-semibold mb-1 text-white group-hover:text-purple-500 transition-colors duration-200">
         {item.title}
+        {item.href && (
+          <ArrowUpRight
+            aria-hidden="true"
+            className="ml-1 inline size-5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-has-focus-visible:opacity-100"
+          />
+        )}
       </h3>
       {(item.role || item.period) && (
         <p className="text-sm text-gray-400 mb-2">
@@ -27,20 +34,11 @@ function ItemContent({ item }: { item: Item }) {
         </p>
       )}
       {item.description && <p className="text-gray-300">{item.description}</p>}
-      {item.tech && item.tech.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-3">
-          {item.tech.map((t) => (
-            <span key={t} className="text-xs px-2 py-0.5 rounded border border-gray-700 text-gray-400">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
     </>
   )
 }
 
-export function List({ title, items, about }: ListProps) {
+export function List({ title, items, about, more }: ListProps) {
   return (
     <section className="mb-16 animate-fade-in-up">
       <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
@@ -60,6 +58,14 @@ export function List({ title, items, about }: ListProps) {
           </div>
         ))}
       </div>
+      {more && (
+        <Link
+          href={more.href}
+          className="mt-8 ml-1 inline-block text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400"
+        >
+          {more.label}
+        </Link>
+      )}
     </section>
   )
 }

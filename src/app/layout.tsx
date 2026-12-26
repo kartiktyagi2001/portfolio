@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "../components/navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kartik Tyagi",
     description: "Full-stack developer specializing in backend-heavy web applications.",
-    url: "https://kartiktyagi.site",
+    url: "https://www.kartik.pro",
     siteName: "Kartik Tyagi",
     type: "website",
   },
@@ -40,7 +39,6 @@ export default function RootLayout({
     <html lang="en" className="scroll-pt-6 xl:scroll-pt-16">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans bg-background text-foreground`}>
         <div className="py-6 px-[clamp(1rem,4vw,4rem)] max-w-4xl mx-auto xl:py-16">
-          <Navbar />
           {children}
         </div>
       </body>

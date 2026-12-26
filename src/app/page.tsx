@@ -1,12 +1,14 @@
 import { Header } from "@/components/header";
-import { blogItems, experienceItems, ideas, projectItems } from "@/components/items";
+import { blogItems, experienceItems, FEATURED_PROJECTS, ideas, projectItems } from "@/components/items";
 import { Links } from "@/components/links";
 import { List } from "@/components/list";
+import { Navbar } from "@/components/navbar";
 import { TechStack } from "@/components/stack";
 
 export default function Home() {
   return (
     <>
+      <Navbar />
       <main>
         <section id="home">
           <Header />
@@ -19,7 +21,14 @@ export default function Home() {
         </section>
 
         <section id="projects" className="mt-16">
-          <List title="Side quests" items={projectItems} />
+          <List
+            title="Side quests"
+            items={projectItems.slice(0, FEATURED_PROJECTS)}
+            more={{
+              label: `+ ${projectItems.length - FEATURED_PROJECTS} smaller quests`,
+              href: "/projects",
+            }}
+          />
         </section>
 
         <section id="blogs" className="mt-16">
