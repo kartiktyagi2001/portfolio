@@ -1,11 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { RailCharacter } from "@/components/rail-character"
 
 // id matches the section in page.tsx; label is only what's shown
 const sections = [
   { id: "home", key: "h", label: "hello" },
-  { id: "work", key: "d", label: "day job" },
+  { id: "work", key: "w", label: "work" },
   { id: "projects", key: "s", label: "side quests" },
   { id: "blogs", key: "r", label: "rambles" },
   { id: "ideas", key: "b", label: "brewing" },
@@ -59,6 +60,8 @@ export function Navbar() {
     }
   }, [])
 
+  const activeIndex = sections.findIndex(({ id }) => id === active)
+
   return (
     <nav
       aria-label="Sections"
@@ -90,6 +93,7 @@ export function Navbar() {
           )
         })}
       </ul>
+      <RailCharacter index={activeIndex} letter={sections[activeIndex].key} />
     </nav>
   )
 }

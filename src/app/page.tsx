@@ -15,7 +15,7 @@ export default function Home() {
         </section>
 
         <section id="work" className="mt-16">
-          <List title="Day job" items={experienceItems} />
+          <List title="Work" items={experienceItems} />
         </section>
 
         <section id="projects" className="mt-16">
