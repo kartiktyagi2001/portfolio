@@ -8,7 +8,7 @@ export const experienceItems = [
   {
     title: "Graduate Engineer Trainee",
     role: "Schnell Technocraft · Oct – Dec 2025",
-    description: "Lead the development of backend for the same OCR-based government document digitization platform.",
+    description: "Led backend development for the same OCR-based government document digitization platform.",
     href: "",
   },
 ]

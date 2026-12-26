@@ -86,7 +86,7 @@ export function Navbar() {
                     isActive ? "bg-purple-400" : "scale-x-50 bg-gray-600 group-hover:scale-x-100"
                   }`}
                 />
-                <span aria-hidden="true" className="hidden w-6 xl:inline-block">[{key}]</span>
+                <span aria-hidden="true" className="hidden w-7 xl:inline-block">[{key}]</span>
                 {label}
               </a>
             </li>

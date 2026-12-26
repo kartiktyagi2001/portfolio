@@ -6,7 +6,7 @@ export function Header() {
     <header className="mb-16 space-y-4">
       <h1 className="mb-4 animate-fade-in text-white">
         <span className="inline-block text-[2.6rem]">
-          hi, i am <span className="text-purple-400 text-[3rem]"><ScrambleText fromText="Arcbit" toText="Kartik" delay={700} />!</span>
+          hi, i am <span className="text-purple-400 text-[3rem]"><ScrambleText from="cosfat" text="Kartik" />!</span>
         </span>
       </h1>
 
