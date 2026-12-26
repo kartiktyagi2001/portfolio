@@ -37,9 +37,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-pt-6 xl:scroll-pt-16">
       <body className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground`}>
-        <div className="py-6 px-[clamp(1rem,4vw,4rem)] max-w-4xl mx-auto">
+        <div className="py-6 px-[clamp(1rem,4vw,4rem)] max-w-4xl mx-auto xl:py-16">
           <Navbar />
           {children}
         </div>

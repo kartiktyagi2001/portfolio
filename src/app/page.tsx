@@ -14,21 +14,21 @@ export default function Home() {
           <TechStack />
         </section>
 
-        <section id="experience" className="mt-16">
-          <List title="Experience" items={experienceItems} />
+        <section id="work" className="mt-16">
+          <List title="Day job" items={experienceItems} />
         </section>
 
         <section id="projects" className="mt-16">
-          <List title="Projects" items={projectItems} />
+          <List title="Side quests" items={projectItems} />
         </section>
 
         <section id="blogs" className="mt-16">
-          <List title="Blogs" items={blogItems} />
+          <List title="Rambles" items={blogItems} />
         </section>
 
         <section id="ideas" className="mt-16">
           <List
-            title="Ideas"
+            title="Brewing"
             about="This section highlights concepts I'm currently thinking through or prototyping."
             items={ideas}
           />

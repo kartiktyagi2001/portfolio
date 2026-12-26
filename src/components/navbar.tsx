@@ -1,27 +1,30 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
+
+// id matches the section in page.tsx; label is only what's shown
+const sections = [
+  { id: "home", key: "h", label: "hello" },
+  { id: "work", key: "d", label: "day job" },
+  { id: "projects", key: "s", label: "side quests" },
+  { id: "blogs", key: "r", label: "rambles" },
+  { id: "ideas", key: "b", label: "brewing" },
+]
 
 export function Navbar() {
+  const [active, setActive] = useState("home")
+
   useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
       if (
+        event.ctrlKey || event.metaKey || event.altKey ||
         document.activeElement?.tagName === "INPUT" ||
-        document.activeElement?.tagName === "TEXTAREA" ||
-        event.target instanceof HTMLInputElement
+        document.activeElement?.tagName === "TEXTAREA"
       ) return
 
-      let targetId: string | null = null
-      switch (event.key.toLowerCase()) {
-        case "h": targetId = "home"; break
-        case "b": targetId = "blogs"; break
-        case "p": targetId = "projects"; break
-        case "e": targetId = "experience"; break
-        case "i": targetId = "ideas"; break
-      }
-
-      if (targetId) {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" })
+      const section = sections.find(({ key }) => key === event.key.toLowerCase())
+      if (section) {
+        document.getElementById(section.id)?.scrollIntoView({ behavior: "smooth" })
       }
     }
 
@@ -29,25 +32,64 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyPress)
   }, [])
 
+  useEffect(() => {
+    const updateActive = () => {
+      const { scrollHeight } = document.documentElement
+      const atBottom =
+        window.scrollY > 0 && window.scrollY + window.innerHeight >= scrollHeight - 2
+
+      // the last section may be too short to ever reach the line, so the page end counts as it
+      let current = sections[atBottom ? sections.length - 1 : 0].id
+      if (!atBottom) {
+        const line = window.innerHeight / 3
+        for (const { id } of sections) {
+          const top = document.getElementById(id)?.getBoundingClientRect().top
+          if (top !== undefined && top <= line) current = id
+        }
+      }
+      setActive(current)
+    }
+
+    updateActive()
+    window.addEventListener("scroll", updateActive, { passive: true })
+    window.addEventListener("resize", updateActive)
+    return () => {
+      window.removeEventListener("scroll", updateActive)
+      window.removeEventListener("resize", updateActive)
+    }
+  }, [])
+
   return (
-    <nav className="flex items-center justify-between mb-12 text-sm">
-      <div className="flex space-x-6">
-        <a href="#home" className="hover:text-purple-500 transition-colors duration-200">
-          [h] home
-        </a>
-        <a href="#experience" className="hover:text-purple-500 transition-colors duration-200">
-          [e] experience
-        </a>
-        <a href="#projects" className="hover:text-purple-500 transition-colors duration-200">
-          [p] projects
-        </a>
-        <a href="#blogs" className="hover:text-purple-500 transition-colors duration-200">
-          [b] blogs
-        </a>
-        <a href="#ideas" className="hover:text-purple-500 transition-colors duration-200">
-          [i] ideas
-        </a>
-      </div>
+    <nav
+      aria-label="Sections"
+      className="mb-12 text-sm xl:fixed xl:top-1/2 xl:left-10 xl:mb-0 xl:-translate-y-1/2"
+    >
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 xl:flex-col xl:gap-0">
+        {sections.map(({ id, key, label }) => {
+          const isActive = active === id
+          return (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={isActive ? "location" : undefined}
+                aria-keyshortcuts={key}
+                className={`group flex items-center whitespace-nowrap transition-colors duration-200 hover:text-purple-400 xl:h-9 ${
+                  isActive ? "text-white" : "text-gray-500"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`mr-3 hidden h-px w-7 origin-left transition duration-300 ease-out motion-reduce:transition-none xl:block ${
+                    isActive ? "bg-purple-400" : "scale-x-50 bg-gray-600 group-hover:scale-x-100"
+                  }`}
+                />
+                <span aria-hidden="true" className="hidden w-6 xl:inline-block">[{key}]</span>
+                {label}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }
