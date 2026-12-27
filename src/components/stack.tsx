@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Bot, ScanText, type LucideIcon } from "lucide-react"
+import { Heading } from "@/components/heading"
 
 // give each tool either a logo from /public/logos or a lucide icon
 const stack: { title: string; logo?: string; icon?: LucideIcon }[] = [
@@ -18,9 +19,7 @@ const stack: { title: string; logo?: string; icon?: LucideIcon }[] = [
 export function TechStack() {
   return (
     <section className="animate-fade-in-up mt-12">
-      <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-        <span className="text-purple-500 mr-2">*</span> Tech Stack
-      </h2>
+      <Heading className="mb-6">Tech Stack</Heading>
       <ul className="flex flex-wrap gap-3 text-sm">
         {stack.map(({ title, logo, icon: Icon }) => (
           <li

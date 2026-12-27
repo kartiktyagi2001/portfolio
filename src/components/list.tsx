@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ArcUnderline } from "@/components/arc-underline"
+import { Heading } from "@/components/heading"
 
 export type Item = {
   title: string
@@ -42,9 +43,7 @@ function ItemContent({ item }: { item: Item }) {
 export function List({ title, items, about, more }: ListProps) {
   return (
     <section className="mb-16 animate-fade-in-up">
-      <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-        <span className="text-purple-500 mr-2">*</span> {title}
-      </h2>
+      <Heading className="mb-6">{title}</Heading>
       {about && <span className="text-gray-500">{about}</span>}
       <div className="space-y-8 mt-8">
         {items.map((item) => (

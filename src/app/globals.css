@@ -16,6 +16,7 @@
   --animate-nod: nod 700ms steps(1) infinite;
   --animate-hop: hop 500ms ease-in-out;
   --animate-note: note 350ms ease-out;
+  --animate-draw: draw 900ms ease-in-out;
 
   @keyframes nod {
     0%, 43% { transform: translateY(0.5px); }
@@ -23,6 +24,10 @@
   }
   @keyframes hop {
     50% { transform: translateY(-14px); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
   }
   @keyframes note {
     from { opacity: 0; transform: translateX(-6px); }

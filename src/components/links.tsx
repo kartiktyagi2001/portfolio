@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArcUnderline } from "@/components/arc-underline"
+import { Heading } from "@/components/heading"
 
 const links = [
   { title: "email", href: "mailto:kartiktyagi1201@outlook.com" },
@@ -13,12 +14,7 @@ const links = [
 export function Links() {
   return (
     <section className="animate-fade-in-up">
-      <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-        <span className="text-accent mr-2">
-          <span className="text-purple-500">*</span>
-        </span>{" "}
-        Links
-      </h2>
+      <Heading className="mb-6">Links</Heading>
       <div className="flex flex-wrap gap-4 text-sm">
         {links.map((link) => (
           <Link

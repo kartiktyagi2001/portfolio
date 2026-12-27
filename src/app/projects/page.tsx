@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { ArrowUpRight } from "lucide-react"
 import { BackLink } from "@/components/back-link"
+import { Heading } from "@/components/heading"
 import { projectItems } from "@/components/items"
 
 export const metadata: Metadata = {
@@ -28,9 +29,7 @@ export default function Projects() {
     <main>
       <BackLink href="/#projects" />
 
-      <h1 className="mt-12 flex items-center text-2xl font-bold text-white xl:mt-0">
-        <span className="mr-2 text-purple-500">*</span> Side quests
-      </h1>
+      <Heading as="h1" className="mt-12 xl:mt-0">Side quests</Heading>
 
       <div className="mt-10 space-y-14">
         {projectItems.map((project) => (

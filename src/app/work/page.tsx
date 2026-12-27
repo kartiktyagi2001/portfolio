@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { BackLink } from "@/components/back-link"
+import { Heading } from "@/components/heading"
 import { experienceItems } from "@/components/items"
 import { WorkLetter } from "@/components/work-letter"
 import { WorkThread } from "@/components/work-thread"
@@ -14,9 +15,7 @@ export default function Work() {
     <main>
       <BackLink href="/#work" />
 
-      <h1 className="mt-12 flex items-center text-2xl font-bold text-white xl:mt-0">
-        <span className="mr-2 text-purple-500">*</span> Work
-      </h1>
+      <Heading as="h1" className="mt-12 xl:mt-0">Work</Heading>
 
       {experienceItems.map((company) => (
         <section key={company.title} className="mt-3">
