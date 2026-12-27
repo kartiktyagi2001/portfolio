@@ -173,3 +173,19 @@ export const ideas = [
     href: "",
   },
 ]
+
+// what's playing in the footer man's headphones, one picked at random per page load;
+// weight 3 comes up three times as often as the rest
+export const songs: { title: string; artist: string; weight?: number }[] = [
+  { title: "Pandora", artist: "Wisp" },
+  { title: "Closer", artist: "The Chainsmokers", weight: 3 },
+  { title: "Perfect", artist: "One Direction", weight: 2 },
+  { title: "All We Know", artist: "The Chainsmokers" },
+  { title: "This Feeling", artist: "The Chainsmokers" },
+  { title: "Maruti", artist: "Dhanda Nyoliwala" },
+  { title: "Aathma Raama", artist: "Brodha V" },
+  { title: "Sunflower", artist: "Post Malone, Swae Lee" },
+  { title: "Raghupati Raghava Rajaram", artist: "Armonian" },
+  { title: "Jhoom", artist: "Ali Zafar" },
+  { title: "Slap bass with neon strings", artist: "Charles Berthoud" },
+]

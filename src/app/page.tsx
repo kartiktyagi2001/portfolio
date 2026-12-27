@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { blogItems, experienceItems, FEATURED_PROJECTS, ideas, projectItems } from "@/components/items";
 import { Links } from "@/components/links";
@@ -10,7 +11,7 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <section id="home">
+        <section id="home" className="scroll-mt-8">
           <Header />
           <Links />
           <TechStack />
@@ -48,9 +49,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="flex justify-center text-sm items-center p-0.5 bg-[#0c0c0c] rounded-md mt-8">
-        &copy; {new Date().getFullYear()} | Crafted by Kartik Tyagi
-      </footer>
+      <Footer />
     </>
   )
 }

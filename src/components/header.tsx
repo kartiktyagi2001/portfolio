@@ -5,8 +5,8 @@ export function Header() {
   return (
     <header className="mb-16 space-y-4">
       <h1 className="mb-4 animate-fade-in text-white">
-        <span className="inline-block text-[2.6rem]">
-          hi, i am <span className="text-purple-400 text-[3rem]"><ScrambleText from="cosfat" text="Kartik" />!</span>
+        <span className="inline-block text-[clamp(2rem,11.1vw,2.6rem)] whitespace-nowrap">
+          hi, i am <span className="text-purple-400 text-[1.154em]"><ScrambleText from="cosfat" text="Kartik" />!</span>
         </span>
       </h1>
 
@@ -32,7 +32,7 @@ export function Header() {
 
       <p className="text-sm text-gray-500">
         Open to freelance projects and full-time opportunities - {" "}
-        <a href="mailto:kartiktyagi1201@outlook.com" className="text-purple-400 hover:text-purple-300 transition-colors duration-200">
+        <a href="mailto:kartiktyagi1201@outlook.com" className="tap text-purple-400 hover:text-purple-300 transition-colors duration-200">
           <span className="underline underline-offset-4 decoration-purple-500"> let&apos;s talk </span>
         </a>
       </p>

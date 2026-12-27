@@ -20,7 +20,7 @@ export function BackLink({ href }: { href: string }) {
     <Link
       href={href}
       aria-keyshortcuts="Escape"
-      className="group inline-flex items-center text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400 xl:fixed xl:top-1/2 xl:left-10 xl:h-9 xl:-translate-y-1/2"
+      className="tap group inline-flex items-center text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400 xl:fixed xl:top-1/2 xl:left-10 xl:h-9 xl:-translate-y-1/2"
     >
       <span aria-hidden="true" className="mr-1 xl:hidden">←</span>
       <span

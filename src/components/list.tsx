@@ -26,7 +26,7 @@ function ItemContent({ item }: { item: Item }) {
         {item.href && (
           <ArrowUpRight
             aria-hidden="true"
-            className="ml-1 inline size-5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-has-focus-visible:opacity-100"
+            className="ml-1 inline size-5 opacity-0 transition-opacity pointer-coarse:text-gray-500 pointer-coarse:opacity-100 duration-200 group-hover:opacity-100 group-has-focus-visible:opacity-100"
           />
         )}
       </h3>
@@ -61,7 +61,7 @@ export function List({ title, items, about, more }: ListProps) {
       {more && (
         <Link
           href={more.href}
-          className="relative mt-8 ml-1 inline-block text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400"
+          className="tap mt-8 ml-1 inline-block text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400"
         >
           {more.label}
           {more.underline && <ArcUnderline />}

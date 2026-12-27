@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -11,6 +11,9 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+// phone browser bars, scrollbars and overscroll match the page
+export const viewport: Viewport = { themeColor: "#090a0a", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   title: "Kartik Tyagi",
@@ -36,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-pt-6 xl:scroll-pt-16">
+    <html lang="en" className="scroll-pt-16">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans bg-background text-foreground`}>
         <div className="py-6 px-[clamp(1rem,4vw,4rem)] max-w-4xl mx-auto xl:py-16">
           {children}

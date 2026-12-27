@@ -17,6 +17,8 @@
   --animate-hop: hop 500ms ease-in-out;
   --animate-note: note 350ms ease-out;
   --animate-draw: draw 900ms ease-in-out;
+  --animate-kick: kick 1400ms steps(1) infinite;
+  --animate-drift: drift 2200ms linear infinite;
 
   @keyframes nod {
     0%, 43% { transform: translateY(0.5px); }
@@ -29,6 +31,15 @@
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
   }
+  @keyframes kick {
+    0%, 49% { transform: none; }
+    50%, 100% { transform: translateY(-1px); }
+  }
+  @keyframes drift {
+    from { opacity: 0; transform: none; }
+    50% { opacity: 1; }
+    to { opacity: 0; transform: translateY(-6px); }
+  }
   @keyframes note {
     from { opacity: 0; transform: translateX(-6px); }
   }
@@ -36,6 +47,17 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: #a855f733;
+}
+
+/* small text links get a thumb-sized area around them without moving anything */
+@utility tap {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.65rem -0.45rem;
+  }
 }
 
 :root {

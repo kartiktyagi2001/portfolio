@@ -105,7 +105,7 @@ const ARC_ONE_HEADPHONES = [
   "......qq",
 ]
 
-const NOTE = [".tt", ".t.", "tt."]
+export const NOTE = [".tt", ".t.", "tt."]
 
 function drawPixels(g: CanvasRenderingContext2D, rows: string[], left: number, top: number) {
   rows.forEach((row, y) => {

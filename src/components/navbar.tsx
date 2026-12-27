@@ -65,9 +65,9 @@ export function Navbar() {
   return (
     <nav
       aria-label="Sections"
-      className="mb-12 text-sm xl:fixed xl:top-1/2 xl:left-10 xl:mb-0 xl:-translate-y-1/2"
+      className="text-sm max-xl:sticky max-xl:top-0 max-xl:z-20 max-xl:-mt-3 max-xl:mb-9 max-xl:bg-(--background) max-xl:after:pointer-events-none max-xl:after:absolute max-xl:after:inset-x-0 max-xl:after:top-full max-xl:after:h-5 max-xl:after:bg-linear-to-b max-xl:after:from-(--background) max-xl:after:to-transparent xl:fixed xl:top-1/2 xl:left-10 xl:-translate-y-1/2"
     >
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 xl:flex-col xl:gap-0">
+      <ul className="flex max-sm:justify-between sm:gap-x-5 xl:flex-col xl:gap-0">
         {sections.map(({ id, key, label }) => {
           const isActive = active === id
           return (
@@ -76,7 +76,7 @@ export function Navbar() {
                 href={`#${id}`}
                 aria-current={isActive ? "location" : undefined}
                 aria-keyshortcuts={key}
-                className={`group flex items-center whitespace-nowrap transition-colors duration-200 hover:text-purple-400 xl:h-9 ${
+                className={`group flex items-center whitespace-nowrap transition-colors duration-200 hover:text-purple-400 max-xl:py-3 xl:h-9 ${
                   isActive ? "text-white" : "text-gray-500"
                 }`}
               >

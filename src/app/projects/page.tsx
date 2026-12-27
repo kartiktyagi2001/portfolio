@@ -16,7 +16,7 @@ function ProjectLink({ href, label, project }: { href: string; label: string; pr
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${project}, ${label}`}
-      className="inline-flex items-center gap-1 text-gray-400 transition-colors duration-200 hover:text-purple-400"
+      className="tap inline-flex items-center gap-1 text-gray-400 transition-colors duration-200 hover:text-purple-400"
     >
       {label}
       <ArrowUpRight aria-hidden="true" className="size-4" />
