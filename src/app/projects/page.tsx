@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { BackLink } from "@/components/back-link"
 import { projectItems } from "@/components/items"
 
 export const metadata: Metadata = {
@@ -26,14 +26,9 @@ function ProjectLink({ href, label, project }: { href: string; label: string; pr
 export default function Projects() {
   return (
     <main>
-      <Link
-        href="/#projects"
-        className="text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400"
-      >
-        ← back
-      </Link>
+      <BackLink href="/#projects" />
 
-      <h1 className="mt-12 flex items-center text-2xl font-bold text-white">
+      <h1 className="mt-12 flex items-center text-2xl font-bold text-white xl:mt-0">
         <span className="mr-2 text-purple-500">*</span> Side quests
       </h1>
 

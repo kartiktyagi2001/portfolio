@@ -5,7 +5,7 @@ export const experienceItems = [
   {
     title: "Schnell Technocraft",
     role: "Software Engineer · Oct 2025 – Present",
-    description: "Leading end-to-end development across a government digitization and an agentic financial software, and UI for a hospitality software.",
+    description: "Leading end-to-end development across a government digitization, a hospitality and an agentic finance software.",
     href: "https://schnelltechnocraft.com/",
     intro: "A generalist at Schnell Technocraft, since October 2025.",
     // laptops: a letter. [words](id) underlines the words and shows the moment with that id
