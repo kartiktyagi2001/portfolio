@@ -17,7 +17,11 @@ export default function Home() {
         </section>
 
         <section id="work" className="mt-16">
-          <List title="Work" items={experienceItems} />
+          <List
+            title="Work"
+            items={experienceItems}
+            more={{ label: "My contributions and impact →", href: "/work", underline: true }}
+          />
         </section>
 
         <section id="projects" className="mt-16">

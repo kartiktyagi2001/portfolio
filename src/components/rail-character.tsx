@@ -29,7 +29,7 @@ type Frame = {
 
 // ---------- pixel art: each letter below is one 2x2px square ----------
 
-const PALETTE: Record<string, string> = {
+export const PALETTE: Record<string, string> = {
   t: "#c084fc", // light purple
   v: "#7c3aed", // hoodie
   q: "#e5e7eb", // white: headphones, shoes
@@ -39,7 +39,7 @@ const PALETTE: Record<string, string> = {
   n: "#64748b", // trousers
 }
 
-const MAN_FACE = [
+export const MAN_FACE = [
   "..qqqqqq..",
   ".qkkkkkkq.",
   ".qkkkkkkq.",
@@ -54,17 +54,17 @@ const MAN_FACE_EYES_SHUT = [
   "tseesseest",
   "..ssssss..",
 ]
-const MAN_BODY = [
+export const MAN_BODY = [
   "..vvvvvv..",
   ".vvvvvvvv.",
   ".svvvvvvs.",
   "..nnnnnn..",
 ]
-const MAN_LEGS = [
+export const MAN_LEGS = [
   "..nn..nn..",
   "..qq..qq..",
 ]
-const MAN_LEGS_HOPPING = [
+export const MAN_LEGS_HOPPING = [
   ".nn..nn...",
   ".qq...qq..",
 ]

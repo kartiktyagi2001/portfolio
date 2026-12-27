@@ -1,15 +1,68 @@
+export type Moment = { id: string; title: string; body: string }
+
+// one entry per company, newest first: home shows the summary, /work shows the letter and the moments
 export const experienceItems = [
   {
-    title: "Software Engineer",
-    role: "Schnell Technocraft · Jan 2026 – Present",
-    description: "Full-stack engineer (backend-heavy) leading development on a platform digitizing government records via third-party OCR integration.",
-    href: "",
-  },
-  {
-    title: "Graduate Engineer Trainee",
-    role: "Schnell Technocraft · Oct – Dec 2025",
-    description: "Led backend development for the same OCR-based government document digitization platform.",
-    href: "",
+    title: "Schnell Technocraft",
+    role: "Software Engineer · Oct 2025 – Present",
+    description: "Leading end-to-end development across a government digitization and an agentic financial software, and UI for a hospitality software.",
+    href: "https://schnelltechnocraft.com/",
+    intro: "A generalist at Schnell Technocraft, since October 2025.",
+    // laptops: a letter. [words](id) underlines the words and shows the moment with that id
+    letter: [
+      "I start with a problem and take it [from scratch to production](lead), then stick around to look after it. My first one here began as an empty folder, and ended up [taking government records off paper](paper).",
+      "Then I [taught a tool to need AI less](learns), which is a funny thing to be proud of these days. It does [in 12 minutes](faster) what used to take it 40, and the [tiny server](server) it lives on is still standing.",
+      "Along the way I [helped a few cafes plan tomorrow](cafes), and learned plenty from [someone trying to break my login](security). Right now I'm [teaching agents to read email](agents), so nobody has to upload a thing.",
+      "Emerging Star in 2025. Emerging Star in 2026. Any day now >ᴗ<",
+    ],
+    // phones and tablets: every moment along a line. The first one is open by default in the letter
+    moments: [
+      {
+        id: "lead",
+        title: "From scratch to production",
+        body: "First engineer on one tool, only engineer on another. Requirements, backend, frontend, CI/CD and cloud, start to finish.",
+      },
+      {
+        id: "paper",
+        title: "Took government records off paper",
+        body: "An OCR pipeline, fed from the app or straight from office scanners. It knows which is which, and retries failed jobs on its own.",
+      },
+      {
+        id: "learns",
+        title: "Taught a tool to need AI less",
+        body: "It fingerprints a scanned document, builds a template and checks it against the LLM until the two agree. After that, it reads that kind on its own.",
+      },
+      {
+        id: "faster",
+        title: "Cut a 40-minute job to 12",
+        body: "My first version took 40 minutes for 220 documents, long files and blurry scans included. Now it's 12 at most, because the LLM only sees the parts that need it, and only occasionally. By hand, it's 8+ hours on a good day.",
+      },
+      {
+        id: "server",
+        title: "Kept a tiny server standing",
+        body: "Big uploads used to knock it over. Now there's a job queue and rate limiting, and everyone waits their turn, some VIPs are allowed to break queue tho, iykyk ;)",
+      },
+      {
+        id: "cafes",
+        title: "Helped cafes plan tomorrow",
+        body: "A forecasting engine that decides how much to bake from weather, holidays, events and past sales. A shopping list that gets someone to the store before the milk runs out. Plus the mobile web app and the backend behind it all.",
+      },
+      {
+        id: "security",
+        title: "Let someone try to break it",
+        body: "Azure AD sign-in and role-based access, put through a penetration test. I fixed what it found, and I build with it in mind now.",
+      },
+      {
+        id: "agents",
+        title: "Teaching agents to read email",
+        body: "What I'm building now. Documents arrive by email, and an agent works out who sent them, what they are and where they belong.",
+      },
+      {
+        id: "award",
+        title: "Emerging Star, twice",
+        body: "2025 and 2026. Any day now.",
+      },
+    ],
   },
 ]
 

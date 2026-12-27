@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { ArcUnderline } from "@/components/arc-underline"
 
 export type Item = {
   title: string
@@ -13,7 +14,7 @@ type ListProps = {
   title: string
   items: Item[]
   about?: string
-  more?: { label: string; href: string }
+  more?: { label: string; href: string; underline?: boolean }
 }
 
 function ItemContent({ item }: { item: Item }) {
@@ -61,9 +62,10 @@ export function List({ title, items, about, more }: ListProps) {
       {more && (
         <Link
           href={more.href}
-          className="mt-8 ml-1 inline-block text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400"
+          className="relative mt-8 ml-1 inline-block text-sm text-gray-400 transition-colors duration-200 hover:text-purple-400"
         >
           {more.label}
+          {more.underline && <ArcUnderline />}
         </Link>
       )}
     </section>

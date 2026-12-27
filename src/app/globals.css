@@ -1,8 +1,32 @@
 @import "tailwindcss";
+@source not "../../design-ideas";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* wide enough and used with a mouse or trackpad, so big tablets still count as tablets */
+@custom-variant laptop (@media (min-width: 1024px) and (hover: hover));
+/* small laptop screens, once the browser's own bars are taken off */
+@custom-variant short (@media (max-height: 840px));
+
+/* the pixel man: nods to his music, hops when something changes */
+@theme {
+  --animate-nod: nod 700ms steps(1) infinite;
+  --animate-hop: hop 500ms ease-in-out;
+  --animate-note: note 350ms ease-out;
+
+  @keyframes nod {
+    0%, 43% { transform: translateY(0.5px); }
+    44%, 100% { transform: none; }
+  }
+  @keyframes hop {
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes note {
+    from { opacity: 0; transform: translateX(-6px); }
+  }
 }
 
 html {

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ArcUnderline } from "@/components/arc-underline"
 
 const links = [
   { title: "email", href: "mailto:kartiktyagi1201@outlook.com" },
@@ -23,13 +24,10 @@ export function Links() {
           <Link
             key={link.title}
             href={link.href}
-            className={`duration-200 hover:text-purple-500 ${
-              link.title === "resume"
-                ? "text-gray-400 underline underline-offset-4 decoration-purple-500"
-                : "text-gray-400"
-            }`}
+            className="relative text-gray-400 duration-200 hover:text-purple-500"
           >
             {link.title}
+            {link.title === "a must read" && <ArcUnderline />}
           </Link>
         ))}
       </div>
