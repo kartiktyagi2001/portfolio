@@ -15,7 +15,7 @@ export function NowPlaying() {
   }, [])
 
   return (
-    <p className="max-w-[45%] text-right text-balance text-gray-400">
+    <p className="max-w-[45%] text-right text-balance text-gray-400 xl:hidden">
       <span className="sr-only">Listening to </span>
       <span aria-hidden="true" className="mr-1.5 text-purple-400">♪</span>
       {song.title}

@@ -4,7 +4,7 @@ import { blogItems, experienceItems, FEATURED_PROJECTS, ideas, projectItems } fr
 import { Links } from "@/components/links";
 import { List } from "@/components/list";
 import { Navbar } from "@/components/navbar";
-import { TechStack } from "@/components/stack";
+// import { TechStack } from "@/components/stack";
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
         <section id="home" className="scroll-mt-8">
           <Header />
           <Links />
-          <TechStack />
+          {/* <TechStack /> */}
         </section>
 
         <section id="work" className="mt-16">

@@ -7,8 +7,8 @@ const contact = links.filter(({ title }) => ["linkedin", "github", "resume"].inc
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-gray-700 pt-6 text-sm xl:mt-16">
-      {/* on wider screens he's already on the nav rail */}
+    <footer className="relative mt-24 border-t border-gray-700 pt-6 text-sm xl:mt-16 xl:flex xl:items-baseline xl:justify-between">
+      {/* below xl only, like the song and the links: on wider screens he's on the nav rail */}
       <div className="absolute right-2 bottom-full -mb-2 xl:hidden">
         <SeatedMan />
       </div>
@@ -28,8 +28,8 @@ export function Footer() {
         <NowPlaying />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-4 sm:mt-4">
-        <div className="flex gap-3.5 sm:gap-5">
+      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-4 sm:mt-4 xl:mt-0">
+        <div className="flex gap-3.5 sm:gap-5 xl:hidden">
           {contact.map(({ title, href }) => (
             <a key={title} href={href} className="tap text-gray-400 duration-200 hover:text-purple-500">
               {title}
