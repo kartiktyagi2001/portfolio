@@ -1,41 +1,44 @@
 "use client"
 import { useEffect, useState } from "react"
 
-const letters = "AIKTabcdefghijklmonpqrstuvwxyz"
+const letters = "abcdefghijklmnopqrstuvwxyz"
+const STEP_MS = 50
+const STEPS_PER_LETTER = 3
+const HOLD_MS = 100 // how long the first word stays readable
 
-export function ScrambleText({
-  fromText,
-  toText,
-  delay = 500, //pause at Arcbit ;) before scrambling starts
-}: {
-  fromText: string
-  toText: string
-  delay?: number
-}) {
-  const [displayText, setDisplayText] = useState(fromText)
+export function ScrambleText({ from, text }: { from: string; text: string }) {
+  const [displayText, setDisplayText] = useState(from)
 
-  //i did not write this logic, chatgpt did :)
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      let iteration = 0
-      const interval = setInterval(() => {
-        setDisplayText(() =>
-          toText
-            .split("")
-            .map((char, i) => {
-              if (i < iteration) return toText[i] // lock correct char
-              return letters[Math.floor(Math.random() * letters.length)]
-            })
-            .join("")
-        )
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const lastStep = text.length * STEPS_PER_LETTER
+    let step = reducedMotion ? lastStep : 0
 
-        iteration += 1/3 //speed control
-        if (iteration >= toText.length) clearInterval(interval)
-      }, 50)
-    }, delay)
+    const tick = () => {
+      const locked = Math.floor(step / STEPS_PER_LETTER)
+      setDisplayText(
+        Array.from(text, (char, i) =>
+          i < locked ? char : letters[Math.floor(Math.random() * letters.length)]
+        ).join("")
+      )
+      if (step >= lastStep) clearInterval(interval)
+      step++
+    }
 
-    return () => clearTimeout(timeout)
-  }, [fromText, toText, delay])
+    let interval: ReturnType<typeof setInterval> | undefined
+    const hold = setTimeout(() => {
+      interval = setInterval(tick, STEP_MS)
+    }, reducedMotion ? 0 : HOLD_MS)
+    return () => {
+      clearTimeout(hold)
+      clearInterval(interval)
+    }
+  }, [text])
 
-  return <span>{displayText}</span>
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{displayText}</span>
+    </>
+  )
 }
